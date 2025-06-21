@@ -5,13 +5,11 @@ class Solution(object):
         :type target: int
         :rtype: List[int]
         """
-        l=[]
-        for i in range(len(nums)):
-            for j in range(i+1,len(nums)):
-                if nums[i]+nums[j]==target:
-                    l.append(i)
-                    l.append(j)
-                    break
-        return l   
-                    
+        hash = {}
+        for x,y in enumerate(nums):
+            a = target - y
+            if a in hash:
+                return [hash[a],x]
+            hash[y] = x
+
         
