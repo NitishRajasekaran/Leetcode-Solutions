@@ -1,0 +1,16 @@
+class Solution(object):
+    def findComplement(self, num):
+        """
+        :type num: int
+        :rtype: int
+        """
+        b = bin(num)[2:]
+        a = ''
+        for i in b:
+            if i == '0':
+                a += '1'
+            else:
+                a += '0'
+        return int(a,2)
+
+        
