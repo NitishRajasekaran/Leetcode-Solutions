@@ -4,7 +4,6 @@ class Solution(object):
         :type nums: List[int]
         :rtype: bool
         """
-         
-        return len(nums)!=len(set(nums))
-
+        num = set(nums)
+        return len(nums) != len(num)
         
