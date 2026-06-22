@@ -14,26 +14,12 @@
  * }
  */
 class Solution {
-    List<Integer> l = new ArrayList<>();
-    public  void dfs (TreeNode root , int sum)
-    {
-     
-        if(root == null)
-        return ;
-        sum += root.val;
+    public boolean hasPathSum(TreeNode root, int target) {
+        if(root == null) return false;
         if(root.left == null && root.right == null)
-        {
-            l.add(sum);
-            return;
-        }
-        dfs(root.left , sum);
-        dfs(root.right, sum);
-
-
-    }
-
-    public boolean hasPathSum(TreeNode root, int targetSum) {
-        dfs(root,0);
-        return l.contains(targetSum);
+            return root.val == target;
+        boolean l = hasPathSum(root.left , target-root.val);
+        boolean r = hasPathSum(root.right , target-root.val);
+        return l || r;
     }
 }
