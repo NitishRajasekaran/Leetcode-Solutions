@@ -1,48 +1,27 @@
 class Solution {
     public int numIslands(char[][] grid) {
-        int m = grid.length ;
-        int n = grid[0].length;
-        int island = 0;
-        Queue<int[]> q = new LinkedList<>();
-        for(int i = 0 ; i <  m ; i++)
-        {
-            for(int j = 0 ; j < n ; j++)
-            {
+       if(grid == null || grid.length == 0)
+        return 0;
+        int island = 0 ;
+        for(int i = 0 ; i < grid.length ; i++ ){
+            for(int j = 0 ; j < grid[0].length ; j++){
                 if(grid[i][j] == '1')
                 {
                     island++;
-                    q.offer(new int[]{i,j});
-                    grid[i][j] = '0';
-                
-                while(!q.isEmpty())
-                {
-                    int[] curr = q.poll();
-                    int r = curr[0];
-                    int c = curr[1];
-                    if(r+1 < m && grid[r+1][c] == '1')
-                    {
-                        grid[r+1][c] = '0';
-                        q.offer(new int[]{r+1,c});
-                    }
-                     if(r-1 >= 0 && grid[r-1][c] == '1')
-                    {
-                        grid[r-1][c] = '0';
-                        q.offer(new int[]{r-1,c});
-                    }
-                     if(c+1 < n && grid[r][c+1] == '1')
-                    {
-                        grid[r][c+1] = '0';
-                        q.offer(new int[]{r,c+1});
-                    }
-                     if(c-1 >= 0 && grid[r][c-1] == '1')
-                    {
-                        grid[r][c-1] = '0';
-                        q.offer(new int[]{r,c-1});
-                    }
-                }
+                    helper(grid , i , j);
                 }
             }
-        }
-        return island;
+        } 
+            return island;
     }
+         void helper(char[][] grid , int i , int j)
+        {
+            if(i < 0 || i >= grid.length || j < 0 || j >= grid[0].length || grid[i][j] == '0')
+                return;
+            grid[i][j] = '0';
+            helper(grid , i-1 , j);
+            helper(grid , i+1 , j);
+            helper(grid , i , j-1);
+            helper(grid , i , j+1);
+        }
 }
