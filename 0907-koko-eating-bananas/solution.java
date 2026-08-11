@@ -1,12 +1,4 @@
 class Solution {
-    public boolean check(int[] piles , int mid , int h){
-              int t = 0;
-    for(int p : piles){
-        t += (int)Math.ceil((double)p / (double)mid);
-    }
-    if(t <= h) return true;
-    else return false;
-    }
     public int minEatingSpeed(int[] piles, int h) {
            int res = 0;
        int low = 1;
@@ -17,7 +9,11 @@ class Solution {
         }
         while(low <= high){
             int mid = high-(high-low)/2;
-            if(check(piles , mid , h)){
+            int ho = 0;
+            for(int x: piles){
+                ho+=Math.ceil((double)x/mid);
+            }
+            if(ho <= h){
                 res =  mid;
                 high = mid-1;
             }
