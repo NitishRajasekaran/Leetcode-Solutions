@@ -1,36 +1,28 @@
 class Solution {
+    HashSet<Integer> vis ;
     public boolean validPath(int n, int[][] edges, int source, int destination) {
-        if(source == destination)
-        return true;
-        Queue<Integer> q = new LinkedList<>();
-        List<List<Integer>> l = new ArrayList<>(n);
-        boolean[] vis = new boolean[n];
-        for(int i = 0 ; i < n ; i++)
-        l.add(new ArrayList<>());
-         for(int[] num : edges)
+        HashMap<Integer , List<Integer>> graph = new HashMap<>();
+        for(int[] edge : edges)
         {
-            int u =  num[0];
-            int v = num[1];
-            l.get(u).add(v);
-            l.get(v).add(u);
+            int u= edge[0];
+            int v = edge[1];
+            graph.computeIfAbsent(u, k -> new ArrayList<>()).add(v);
+            graph.computeIfAbsent(v, k -> new ArrayList<>()).add(u);
         }
-        q.add(source);
-        vis[source] = true;
-        while(!q.isEmpty())
-        {
-            int cur = q.poll();
-            for(int ne : l.get(cur))
-            {
-                if (ne == destination)
-                return true;
-                if (!vis[ne])
-                {
-                    vis[ne] = true;
-                    q.add(ne);
-                }
-            }
-        }
-        return false;
+        vis = new HashSet<>();
+        return dfs(source , destination , graph );
     }
-
+    public boolean dfs(int node , int des , HashMap<Integer,List<Integer>> graph )
+    {
+        if(node == des)
+            return true;
+        vis.add(node);
+        for(int neighbor : graph.getOrDefault(node , new ArrayList<>()))
+        {
+            if(!vis.contains(neighbor))
+            if(dfs(neighbor , des ,graph ))
+                return true;
+        }
+    return false;
+    }
 }
