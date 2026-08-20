@@ -14,29 +14,28 @@
  * }
  */
 class Solution {
-    
     List<List<Integer>> res = new ArrayList<>();
     List<Integer> l = new ArrayList<>();
-    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        helper(root , targetSum);
+    public List<List<Integer>> pathSum(TreeNode root, int t) {
+        helper(root , t );
         return res;
     }
-    void helper(TreeNode root , int t )
+    public void helper(TreeNode root , int t)
     {
-        if(root == null) return;
-       l.add(root.val);
+        if(root == null)
+            {
+                return;
+            }
+            l.add(root.val);
         if(root.left == null && root.right == null && t == root.val)
         {
-            
-           
-                res.add(new ArrayList<>(l));
-       
+          
+            res.add(new ArrayList<>(l));
+         
         }
-     
-            
-            helper(root.left , t - root.val);
-            helper(root.right , t -root.val);
+
+            helper(root.left , t-root.val);
+            helper(root.right , t-root.val);
             l.remove(l.size()-1);
- 
     }
 }
