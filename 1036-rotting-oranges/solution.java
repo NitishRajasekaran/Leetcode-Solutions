@@ -1,43 +1,35 @@
 class Solution {
     public int orangesRotting(int[][] grid) {
-        int m = grid.length;
+        int m = grid.length ;
         int n = grid[0].length;
-        int time = 0 , fresh = 0;
-        Queue<int[] > q = new LinkedList<>();
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 2) {
-                    q.offer(new int[]{i, j});
-                } else if (grid[i][j] == 1) {
-                    fresh++;
-                }
+        for(int i = 0 ; i < m ; i++)
+        {
+            for(int j = 0 ; j < n ;j++)
+            {
+                if(grid[i][j] == 2)
+                    dfs(grid , i , j , m , n , 2);
             }
         }
-        int[][] dirs = {{1,0}, {-1,0}, {0,1}, {0,-1}};
-
-        // Step 2: BFS
-        while (!q.isEmpty() && fresh > 0) {
-            int size = q.size();  // 🔥 current level size
-
-            for (int i = 0; i < size; i++) {
-                int[] cur = q.poll();
-                int r = cur[0], c = cur[1];
-
-                for (int[] d : dirs) {
-                    int nr = r + d[0];
-                    int nc = c + d[1];
-
-                    if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == 1) {
-                        grid[nr][nc] = 2;
-                        fresh--;
-                        q.offer(new int[]{nr, nc});
-                    }
-                }
+        int minutes = 2;
+        for(int[] row : grid)
+        {
+            for(int cell : row)
+            {
+                if(cell == 1)
+                    return -1;
+                minutes = Math.max(minutes,cell);
             }
-
-            time++; 
         }
-     
-        return fresh == 0 ? time : -1;
+        return minutes-2;
+    }
+    public void dfs(int[][] grid , int i , int j , int m , int n , int min)
+    {
+        if(i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == 0||(grid[i][j] >1 && grid[i][j] < min))
+            return ;
+        grid[i][j] = min;
+        dfs(grid, i-1 , j , m , n , min+1);
+        dfs(grid, i+1 , j , m , n , min+1);
+        dfs(grid, i , j+1 , m , n , min+1);
+        dfs(grid, i , j-1 , m , n , min+1);
     }
 }
