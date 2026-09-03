@@ -1,14 +1,9 @@
 class Solution {
     public boolean isPowerOfFour(int n) {
-     if(n<=0)
-    {
-        return false ;
-    }
-    long m = 1;
-    while(m<n)
-    {
-        m = m * 4;
-    }
-    return m == n ;   
+        if(n == 1)
+            return true;
+        else if( n <= 0)
+            return false;
+      return ((n&(n-1)) == 0) && (n%3 == 1);
     }
 }
