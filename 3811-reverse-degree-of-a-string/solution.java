@@ -1,9 +1,11 @@
 class Solution {
     public int reverseDegree(String s) {
-        int sum = 0 ;
-        for(int i = 0 ; i < s.length() ;i++){
-            sum += ('z' - s.charAt(i)+1)*(i+1);
+        char[] ch = s.toCharArray();
+        int ans = 0;
+        for(int i = 0 ; i < ch.length ; i++)
+        {
+         ans += (i+1)*('z'-ch[i]+1);   
         }
-        return sum;
+        return ans;
     }
 }
